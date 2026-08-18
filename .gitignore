@@ -1,0 +1,27 @@
+# Environment & API Keys
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.secret
+api_keys.json
+secrets.json
+
+# Firebase cache & debug logs
+.firebase/
+firebase-debug.log*
+firebase-debug.*.log*
+
+# Node & dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Operating System & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

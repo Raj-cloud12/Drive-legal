@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, shrink-to-fit=no">
+    <meta name="description" content="DriveLegal - AI Traffic Law Assistant">
+    <title>DriveLegal | Traffic Law Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bg-animation" style="overflow: hidden; width: 100vw; height: 100vh;">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="grid-lines"></div>
+</div>
+
+<div class="app-container">
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-gavel"></i></div>
+                <div class="logo-text"><span class="drive">Drive</span><span class="legal">Legal</span></div>
+            </div>
+            <button class="calc-top-btn" id="calculatorTopBtn"><i class="fas fa-calculator"></i> <span>Calc</span></button>
+            <button class="menu-btn" id="menuBtn"><i class="fas fa-info-circle"></i></button>
+        </div>
+        <div class="location-row">
+            <div class="location-card" id="locationWidget">
+                <i class="fas fa-map-marker-alt"></i>
+                <span id="locationName">Select Location</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="chat-container">
+        <div class="messages-area" id="messagesArea">
+            <div class="welcome-screen">
+                <div class="welcome-icon"><i class="fas fa-car-side"></i></div>
+                <h1>DriveLegal</h1>
+                <p>Ask about traffic laws, fines & rules</p>
+                <div class="suggestions-grid">
+                    <button class="suggestion-chip" data-query="speeding">🚗 Speeding fine</button>
+                    <button class="suggestion-chip" data-query="helmet">🏍️ Helmet rule</button>
+                    <button class="suggestion-chip" data-query="drink_drive">🍺 Drink & drive</button>
+                    <button class="suggestion-chip" data-query="seatbelt">🪑 Seatbelt fine</button>
+                    <button class="suggestion-chip" data-query="red_light">🚦 Red light</button>
+                    <button class="suggestion-chip" data-query="license">📜 License info</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="voice-wave" id="voiceWave" style="display: none;">
+                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+            </div>
+            <div class="input-wrapper">
+                <textarea id="messageInput" placeholder="Ask about traffic laws..." rows="1"></textarea>
+                <button class="mic-btn" id="micBtn"><i class="fas fa-microphone"></i></button>
+                <button class="send-btn" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            <div class="status-indicator">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">Ready</span>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Location Modal -->
+<div id="locationModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-map-marker-alt"></i> Set Location</h2>
+            <span class="close">&times;</span>
+        </div>
+        <div class="form-group">
+            <label>🌍 Country</label>
+            <select id="modalCountry">
+                <option value="india">🇮🇳 India</option>
+                <option value="usa">🇺🇸 USA</option>
+                <option value="uk">🇬🇧 UK</option>
+                <option value="singapore">🇸🇬 Singapore</option>
+                <option value="australia">🇦🇺 Australia</option>
+                <option value="canada">🇨🇦 Canada</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>📍 State</label>
+            <select id="modalState"><option value="">-- Select State --</option></select>
+        </div>
+        <div class="form-group">
+            <label>🏙️ City (Optional)</label>
+            <input type="text" id="modalCity" placeholder="Enter city name" class="premium-input">
+        </div>
+        <button class="btn-primary" id="saveLocationBtn">Save Location</button>
+        <button class="btn-secondary" id="detectLocationBtn"><i class="fas fa-location-dot"></i> Detect My Location</button>
+    </div>
+</div>
+
+<!-- Calculator Modal -->
+<div id="calculatorModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-calculator"></i> Challan Calculator</h2>
+            <span class="close">&times;</span>
+        </div>
+        <div class="form-group">
+            <label>🚨 Violation</label>
+            <select id="calcViolation">
+                <option value="speeding">Over-speeding</option>
+                <option value="no_helmet">No Helmet</option>
+                <option value="no_seatbelt">No Seatbelt</option>
+                <option value="drink_drive">Drink & Drive</option>
+                <option value="red_light">Red Light Jump</option>
+                <option value="no_license">No License</option>
+                <option value="wrong_side">Wrong Side</option>
+                <option value="using_phone">Using Phone</option>
+                <option value="no_insurance">No Insurance</option>
+                <option value="no_puc">No PUC (Pollution)</option>
+                <option value="triple_riding">Triple Riding</option>
+                <option value="overloading">Overloading</option>
+                <option value="obstructing_emergency">Emergency Obstruction</option>
+                <option value="juvenile_offence">Minor/Juvenile Driving</option>
+                <option value="dangerous_driving">Dangerous Driving</option>
+                <option value="racing">Street Racing</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>🚗 Vehicle</label>
+            <select id="calcVehicle">
+                <option value="2w">🏍️ 2-Wheeler</option>
+                <option value="4w">🚗 4-Wheeler</option>
+            </select>
+        </div>
+        <button class="btn-primary" id="calculateChallanBtn">Calculate</button>
+        <div id="calcResult" style="display: none;"></div>
+    </div>
+</div>
+
+<!-- Info Modal -->
+<div id="infoModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-info-circle"></i> About DriveLegal</h2>
+            <span class="close">&times;</span>
+        </div>
+        <p style="color:white; margin-bottom:10px;">AI-powered traffic law assistant for multiple countries.</p>
+        <p style="color:rgba(255,255,255,0.6); font-size:12px;">Voice enabled • Works offline • Accurate fines</p>
+        <button class="btn-primary" id="closeInfoBtn" style="margin-top:15px;">OK</button>
+    </div>
+</div>
+
+<script src="js/laws-database.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

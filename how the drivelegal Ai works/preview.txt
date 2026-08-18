@@ -1,0 +1,6 @@
+visit the link for how the Drive legal app works 
+   
+https://drivelegal-ai-8aa4f.web.app
+
+
+now it runs in firebase hosting later upgrade to mobile application
